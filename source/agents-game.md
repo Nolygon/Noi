@@ -1,8 +1,8 @@
 # About this project
 
-This is a game for [NoirEngine](https://github.com/Noiraverse/NoirEngine). `main.scene` says what is in the game, and `main.na` has its rules in [Noira](https://github.com/Noiraverse/Noira), a small language that you may not know. Run `noi guide` before you write code. It prints the whole language on one page and works without the internet. If you are online, also read about [the scene and its components](https://github.com/Noiraverse/NoirEngine/blob/vVERSION/docs/api.md) and [the rules](https://github.com/Noiraverse/NoirEngine/blob/vVERSION/docs/noira.md) before you change them. Without the internet, go by what `main.scene` and `main.na` already do, and let `noi check` find mistakes.
+This is a game for [NoirEngine](https://github.com/kynthesis/NoirEngine). `main.scene` says what is in the game, and `main.na` has its rules in [Noira](https://github.com/kynthesis/Noira), a small language that you may not know. Run `noi guide` before you write code. It prints the whole language on one page and works without the internet. If you are online, also read about [the scene and its components](https://github.com/kynthesis/NoirEngine/blob/vVERSION/docs/api.md) and [the rules](https://github.com/kynthesis/NoirEngine/blob/vVERSION/docs/noira.md) before you change them. Without the internet, go by what `main.scene` and `main.na` already do, and let `noi check` find mistakes.
 
-`noi.txt` names the exact versions of NoirEngine and Noira. [Noi](https://github.com/Noiraverse/Noi) gets them, so use `noi` and don't install either yourself.
+`noi.txt` names the exact versions of NoirEngine and Noira. [Noi](https://github.com/kynthesis/Noi) gets them, so use `noi` and don't install either yourself.
 
 | Command | What it does |
 |---|---|

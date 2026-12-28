@@ -29,7 +29,7 @@ jobs:
       - name: Check the list of libraries
         run: |
           awk '/^#/ || !NF { next }
-            { n = split($3, part, "/"); ours = $3 ~ "^github.com/Noiraverse/" }
+            { n = split($3, part, "/"); ours = $3 ~ "^github.com/kynthesis/" }
             NF != 3 || part[1] != "github.com" || seen[$1]++ { bad = 1 }
             $2 == "lib" && (n < 4 || part[n] != $1 ".na") { bad = 1 }
             $2 != "lib" && !(ours && ($2 == "tool" || $2 == "soon")) { bad = 1 }
@@ -40,7 +40,7 @@ jobs:
           mkdir build
           version=$(sed -n 's/^noira //p' noi.txt)
           hash=$(sed -n 's/^  ${{ matrix.system }} //p' noi.txt)
-          curl --fail --silent --show-error --location --output build/noira.exe "https://github.com/Noiraverse/Noira/releases/download/compiler-v$version/${{ matrix.file }}"
+          curl --fail --silent --show-error --location --output build/noira.exe "https://github.com/kynthesis/Noira/releases/download/compiler-v$version/${{ matrix.file }}"
           test "$(openssl dgst -sha256 -r build/noira.exe | cut -c1-64)" = "$hash"
           chmod +x build/noira.exe
       - run: build/noira.exe build main.na --out build/noi.exe

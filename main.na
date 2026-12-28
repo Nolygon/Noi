@@ -2,7 +2,7 @@
 use sha256
 
 # The owner of our repositories on GitHub.
-const our_home = "Noiraverse"
+const our_home = "kynthesis"
 
 # The first Noira that has libraries, the first with `noira test`, the one that left games to NoirEngine, and the first whose
 # files have no first line such as `noira 2`.
@@ -14,7 +14,7 @@ const without_first_line = "0.2.3"
 # What a project makes. It is `unknown` when `noi.txt` has no line for it.
 enum Kind unknown app game lib
 
-# A line of `noi.txt`: `use sha256 0.0.5 from github.com/Noiraverse/Noi/libraries/sha256.na sha256 HASH`. `line` is its place.
+# A line of `noi.txt`: `use sha256 0.0.5 from github.com/kynthesis/Noi/libraries/sha256.na sha256 HASH`. `line` is its place.
 # A library made of several files has `with pixel.na letters.txt` before `sha256`, and those are its `files`.
 record Library name="" version="" address="" files:[text] hash="" line=0
 
@@ -211,7 +211,7 @@ fn make_project(words: [text]) or mistake
   else
     print(f"start the {kind}: cd {name}, then noi run")
   if not is_installed()
-    let how = "see https://github.com/Noiraverse/Noi#install"
+    let how = "see https://github.com/kynthesis/Noi#install"
     if platform() == "windows"
       how = "double-click noi.exe, or " + how
     print("`noi` isn't installed yet, so other folders don't know it. To install it, " + how)
@@ -954,7 +954,7 @@ fn project_at(library: Library) -> Project or mistake
 
 # Stops when a library can't be added without losing something.
 fn check_new(project: Project, new: Library) or mistake
-  if is_ours(new.name) and split(plain_address(new.address), 47)[1] != "noiraverse"
+  if is_ours(new.name) and split(plain_address(new.address), 47)[1] != "kynthesis"
     fail new.name + " is the name of one of our own tools, so a lib from someone else can't have it"
   let known = index_of(project.libraries, new.name)
   if known < 0
@@ -1128,8 +1128,8 @@ fn plain_address(address: text) -> text
     else
       push(out, address[i])
   let parts = split(from_bytes(out), 47)
-  if length(parts) > 1 and parts[1] == "kynthesis"
-    parts[1] = "noiraverse"
+  if length(parts) > 1 and parts[1] == "noiraverse"
+    parts[1] = "kynthesis"
   return join(parts, "/")
 
 # The names of our own tools.
