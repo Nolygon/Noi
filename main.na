@@ -1128,7 +1128,7 @@ fn plain_address(address: text) -> text
     else
       push(out, address[i])
   let parts = split(from_bytes(out), 47)
-  if length(parts) > 1 and parts[1] == "noiraverse"
+  if length(parts) > 1 and (parts[1] == "noiraverse" or parts[1] == "nolygon")
     parts[1] = "kynthesis"
   return join(parts, "/")
 
