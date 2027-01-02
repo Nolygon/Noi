@@ -36,11 +36,13 @@ jobs:
             $1 ~ /^(noi|noice|noir|noira|noirengine)$/ && !ours { bad = 1 }
             bad { print "wrong line: " $0; exit 1 }' packages.txt
       - name: Get Noira
+        env:
+          # gh wants a token, also for what anyone can read.
+          GH_TOKEN: ${{ github.token }}
         run: |
-          mkdir build
           version=$(sed -n 's/^noira //p' noi.txt)
           hash=$(sed -n 's/^  ${{ matrix.system }} //p' noi.txt)
-          curl --fail --silent --show-error --location --output build/noira.exe "https://github.com/kynthesis/Noira/releases/download/compiler-v$version/${{ matrix.file }}"
+          gh release download "compiler-v$version" --repo Nolygon/Noira --pattern "${{ matrix.file }}" --output build/noira.exe
           test "$(openssl dgst -sha256 -r build/noira.exe | cut -c1-64)" = "$hash"
           chmod +x build/noira.exe
       - run: build/noira.exe build main.na --out build/noi.exe
